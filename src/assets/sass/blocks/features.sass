@@ -1,0 +1,70 @@
+.features
+	&__wrapper
+		display: grid
+		grid-template-columns: repeat(auto-fill, minmax(max(30%, 260px), 1fr))
+		gap: 20px  
+	
+	&__item 
+		display: grid
+		justify-items: center
+		align-content: center
+		padding: 40px 24px
+		gap: 12px
+		min-height: 200px
+
+		border-radius: $border-radius
+
+		text-align: center
+
+		&-icon 
+			width: 44px
+			height: 44px
+			display: flex
+			align-items: center
+			justify-content: center
+
+		&-label
+			font-weight: 800
+			font-size: 40px
+			line-height: 1
+			color: #fff
+
+		&-text 
+			font-weight: 700
+			+adap('font-size', 23, 16  , $widthTo: 1440)
+			color: #fff
+
+
+	@media (max-width: 767px)
+		&__item 
+			min-height: 140px
+			padding: 28px
+			gap: 16px
+
+	@media (max-width: 575px)
+		&__wrapper
+			gap: 12px
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

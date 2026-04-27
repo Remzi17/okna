@@ -1,0 +1,109 @@
+.contact
+	&__wrapper
+		display: grid
+		grid-template-columns: repeat(2, 1fr)
+		gap: 20px
+
+	&__left 
+		display: grid
+		grid-template-columns: 1fr percent(186, 590)
+		gap: 32px
+		align-items: start
+		padding-block: 84px
+		+adap('padding-inline', 80, 32  , $widthTo: 1440, $save: true )
+		
+		border: 1px solid rgba(43, 47, 51, 0.1)
+		border-radius: 16px
+
+	&__items 
+		display: grid
+		gap: 32px
+
+	&__item 
+		display: grid
+		gap: 8px
+
+		&-label 
+			color: #9fabb9
+
+		&-content
+			font-weight: 700
+
+	&__social 
+		display: grid
+		gap: 32px
+
+		.social__item 
+			display: flex
+			align-items: center
+			gap: 21px
+			padding: 12px 4px
+
+			font-weight: 700
+
+	&__map 
+		min-height: 320px
+
+		border: 1px solid rgba(43, 47, 51, 0.1)
+		border-radius: 16px
+
+
+	@media (max-width: #{$firstBreakpoint + px}) 
+		&__left 
+			grid-template-columns: repeat(2, auto)
+
+	@media (max-width: 991px)
+		&__wrapper
+			grid-template-columns: 100%
+		
+		&__left
+			grid-template-columns: 1fr minmax(200px, auto) 
+			gap: 20px
+			+adap('padding-block', 56, 20, 991)
+			+adap('padding-inline', 20, 12, 991)
+
+		&__map 
+			+adap('min-height', 320, 268, 991)
+
+		&__items, 
+		&__social 
+			gap: 20px
+
+	@media (max-width: 575px)
+		padding-top: 0
+		 
+		&__left 
+			grid-template-columns: 100%
+
+		&__social
+			display: flex
+			gap: 16px 20px
+			flex-wrap: wrap
+
+			.social__item
+				gap: 4px
+				padding: 0 
+
+				svg 
+					max-width: 24px
+					max-height: 24px
+
+		&__item 
+			&-label 
+				font-size: 14px
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

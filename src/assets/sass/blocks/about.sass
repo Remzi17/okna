@@ -1,0 +1,145 @@
+.about
+	position: relative
+
+	background: #fff
+
+	&:after
+		content: ''
+
+		position: absolute
+		left: 50%
+		translate: -50% 0
+		top: 0
+		width: calc(100% - 80px)
+		height: 100%
+
+		border: 1px solid rgba(43, 47, 51, 0.1)
+		border-radius: 20px
+		pointer-events: none
+
+	&__wrapper
+		display: grid
+		grid-template-columns: 1fr percent(750, 1520) 
+		+adap('gap', 68, 44, $widthTo: 1440, $save: true)
+		align-items: center 
+
+	&__images 
+		position: relative
+		display: flex 
+		justify-content: flex-start
+
+	&__img 
+		+adap('width', 595, 480  , $widthTo: 1440, $save: true)
+		border-radius: 16px
+
+	&__img-2
+		position: absolute
+		right: 0
+		top: 50%
+		z-index: 2
+		+adap('width', 275, 220  , $widthTo: 1440, $save: true)
+		+adap('height', 264, 220  , $widthTo: 1440, $save: true)
+		translate: 0 -50%
+		display: flex
+		align-items: center
+		justify-content: center
+		padding: 12px
+
+		background: #fff
+		border-radius: 16px
+
+		img 
+			width: 100%
+			height: 100%
+			object-fit: cover
+			border-radius: 16px
+
+
+	&__title
+		margin-bottom: 32px
+
+	&__text 
+		+adap('margin-bottom', 60, 30  , $widthTo: 1440, $save: true)
+
+	&__item 
+		display: grid
+		gap: 16px
+		+adap('padding-block', 32, 26,  $widthTo: 1440, $save: true)
+
+		border-top: 1px solid rgba(43, 47, 51, 0.1)
+
+		&-title 
+			font-weight: 700
+			font-size: 23px
+
+
+
+	@media (max-width: #{$firstBreakpoint + px})
+		&__wrapper
+			grid-template-columns: auto percent(606, 1240)
+
+		&:after
+			max-width: 100%
+			
+	@media (max-width: 1199px)
+		&:after
+			left: 0
+			width: 100%
+			translate: 0 0
+
+		&__wrapper
+			grid-template-columns: 100%
+			gap: 32px
+
+		&__left 
+			max-width: 700px 	
+
+		&__right 
+			display: contents
+
+		&__title 
+			margin-bottom: 0
+			order: -2
+
+		&__text 
+			margin-bottom: 0
+			order: -1
+
+		&__images 
+			picture
+				display: contents
+
+		&__img 
+			width: 82%
+
+			&-2 
+				top: 47%
+				+adap('width', 400, 156, 1199)
+				aspect-ratio: 1
+				height: auto
+
+		&__item 
+			padding-block: 20px
+
+	@media (max-width: 575px)
+		&__img 
+			width: 78%
+
+		&__item 
+			padding-block: 12px
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

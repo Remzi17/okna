@@ -1,0 +1,132 @@
+.faq
+	&__wrapper
+		display: grid
+		grid-template-columns: 1fr minmax(400px, percent(453, 1520))
+		gap: 60px
+
+	&__items 
+		display: grid
+		gap: 20px
+ 
+	&__item 
+		border: 1px solid rgba(43, 47, 51, 0.1)
+		border-radius: 16px
+
+		&-title 
+			padding: 27px 20px
+			
+			background: $lg
+			background-clip: text
+			-webkit-background-clip: text  
+			-webkit-text-fill-color: transparent
+			filter: brightness(0) 
+
+			text-align: left
+			font-weight: 700
+			font-size: 23px		
+			line-height: 1
+
+			+t
+
+			&:after
+				background: $lg
+				filter: brightness(0) 
+
+			+hov
+				filter: none
+
+				&:after
+					filter: none
+		
+		&-text 
+			padding: 0 27px 27px
+
+
+	&-consultation 
+		display: grid
+		grid-template-columns: 100%
+		justify-items: center
+		align-content: center
+		padding: 60px 32px
+
+		border: 1px solid rgba(43, 47, 51, 0.1)
+		border-radius: 16px
+
+		text-align: center
+
+		&__icon
+			margin-bottom: 60px
+			width: 112px
+			height: 122px
+
+		&__title 
+			margin-bottom: 20px
+
+			font-weight: 700
+			font-size: 23px
+			line-height: 1.04348
+
+		&__text 
+			margin-bottom: 60px
+			max-width: 330px
+
+		&__button 
+			width: 100%
+
+
+	@media (max-width: 1199px)
+		&__wrapper
+			grid-template-columns: 100%
+			gap: 40px
+
+		&-consultation
+			padding: 40px 32px
+
+			&__icon 
+				width: 65px
+				height: 70px
+				margin-bottom: 32px
+			
+			&__title 
+				margin-bottom: 8px
+
+			&__text 
+				margin-bottom: 32px
+
+
+
+	@media (max-width: 575px)
+		&__wrapper
+			gap: 20px
+
+		&__items 
+			gap: 12px
+
+		&__item  
+			&-title 
+				padding: 16px 12px	
+
+				font-size: 16px
+
+			&-text 
+				padding: 0 12px 16px
+
+		&-consultation
+			padding: 28px 8px
+
+			&__text 
+				margin-bottom: 20px
+				padding-top: 18px
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,378 @@
+.main 
+	padding-bottom: 100px
+
+	@media (max-width: 991px)
+		padding-bottom: 60px
+
+	@media (max-width: 575px)
+		padding-bottom: 40px
+		  
+body 
+	line-height: 1.5
+	background: linear-gradient(180deg, #f5f5f5 0%, #fff 100%) 
+	 
+.section
+	padding-block: 60px 140px
+
+	@media (max-width: #{$firstBreakpoint + px})
+		padding-bottom: 100px
+
+	@media (max-width: 991px)
+		padding-block: 40px 60px
+
+	@media (max-width: 575px)
+		padding-bottom: 40px
+
+	&__top 
+		display: flex
+		align-items: center
+		justify-content: space-between
+		gap: 12px
+		flex-wrap: wrap
+		margin-bottom: 60px
+
+		@media (max-width: 991px)
+			margin-bottom: 40px
+
+		@media (max-width: 575px)
+			margin-bottom: 20px
+
+
+
+
+.title 
+	+title
+
+	&-2
+		+title-2
+
+	&-3
+		+title-3
+
+	&-4
+		+title-4
+
+.tel 
+	white-space: nowrap
+
+
+	
+.button
+	position: relative
+	z-index: 1
+
+	display: inline-flex
+	justify-content: center
+	align-items: center
+	gap: 12px
+	padding: em(4) em(20)
+	min-height: 56px
+	
+	border-radius: 12px
+ 
+	color: #fff
+	font-weight: 700
+	white-space: nowrap
+
+	--icon: url(../img/icons/next.svg)
+
+	@media (max-width: 575px)
+		min-height: 48px
+
+	&:after
+		content: ''
+
+		width: 1em
+		height: 1em 
+
+		+mask(var(--icon) center / contain no-repeat, #fff) 
+		+t 
+
+	+hov
+		&:after
+			translate: 4px 0
+			
+	&_border
+		+gradientborder($gradient: $lg, $borderWidth: 1px)
+		background: linear-gradient(90deg, #007bff 0%, #0cf 100%)
+		background-clip: text
+		-webkit-background-clip: text
+		-webkit-text-fill-color: transparent
+		+t
+ 
+
+		&:after
+			background: $lg
+
+		&.button_gray  
+			border: 1px solid  #9fabb9
+			background: none
+
+			&:before
+				display: none
+
+			&:after
+				background: #9fabb9
+
+	&_white 
+		background: #fff
+		color: $text
+
+		&:after
+			background: $text
+
+		+hov
+			background: dark(#fff, 5%)
+	
+
+		
+
+.social
+	&__item 
+		display: flex
+
+		svg, img
+			+t 
+
+		+hov
+			svg, img
+				scale: 1.1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		
+
+
+
+
+
+
+
+
+
+
+

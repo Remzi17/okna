@@ -1,0 +1,139 @@
+.measure
+	border: 1px solid rgba(43, 47, 51, 0.1)
+	border-radius: 20px
+	background: #fff
+
+	&__wrapper
+		display: grid
+		grid-template-columns: minmax(520px, 1fr) 1fr 
+		gap: 32px
+
+	&__title 
+		margin-bottom: 12px
+
+	&__subtitle 
+		margin-bottom: 60px
+
+	&__list 
+		display: flex
+		flex-wrap: wrap
+		gap: 16px
+		margin-bottom: 60px
+
+	&__item
+		display: flex
+		align-items: center
+		gap: 12px
+		padding: 8px 20px
+		min-height: 56px
+		
+		border: 1px solid rgba(43, 47, 51, 0.1)
+		border-radius: 12px
+
+		&.active 
+			border: none 
+			+gradientborder($lg)
+
+			.measure__item
+				&-icon
+					background: $lg
+
+				&-text 
+					background: $lg
+					background-clip: text
+					-webkit-background-clip: text
+					-webkit-text-fill-color: transparent
+
+		&-icon 
+			width: 20px
+			height: 20px
+			+mask(var(--icon) center / contain no-repeat, $text)
+
+	&__button 
+		min-width: 365px
+		min-height: 56px
+
+	&__img 
+		height: 100%
+		max-height: 620px
+
+		border-radius: 16px
+		object-fit: cover  
+
+	@media (max-width: 1199px)
+		&__wrapper
+			grid-template-columns: 100%
+			justify-items: start
+			gap: 0
+		
+		&__left 
+			display: contents
+
+		&__title 
+			order: -2
+
+		&__subtitle
+			margin-bottom: 40px 
+			order: -2
+
+		&__right 
+			order: -1
+			width: 100%
+			margin-bottom: 40px
+
+		&__img 
+			width: 100%
+
+	@media (max-width: 767px)
+		&__img 
+			+adap('max-height', 400, 240, 767)
+
+		&__list 
+			margin-bottom: 40px
+
+		&__button 
+			min-width: auto
+			width: 100%
+
+	@media (max-width: 575px)
+		&__title,
+		&__subtitle
+			width: 100%
+
+			text-align: center
+
+		&__subtitle
+			text-wrap: balance
+
+		&__right,
+		&__list 
+			margin-bottom: 20px
+
+		&__list 
+			gap: 12px
+
+		&__item
+			width: 100%
+
+			font-size: 14px
+		
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

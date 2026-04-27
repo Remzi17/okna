@@ -1,0 +1,226 @@
+.callback
+	position: relative
+	// max-width: 2400px
+	// margin-inline: auto
+	// padding-block: 60px 
+	
+	color: #fff
+	// overflow: hidden
+	
+	&__img 
+		position: absolute
+		left: -40px
+		bottom: -40px
+
+		+adap('width', minusPercent(25, 1060), minusPercent(60, 1060), 1 , $min: true)
+		+adap('height', minusPercent(25, 500), minusPercent(60, 500), 1 , $min: true)
+
+	&__wrapper
+		position: relative
+		display: grid
+		grid-template-columns: 1fr auto 
+		+adap('gap', 124, 20)
+		+adap('padding', 40, 20)  
+
+		&:after
+			content: ''
+			position: absolute
+			left: 50%
+			top: 0
+			z-index: -1
+			width: 100%
+			height: 100%
+			translate: -50% 0
+			pointer-events: none
+			
+			background: $lg
+			border-radius: 20px
+
+
+	&__title 
+		margin-bottom: 12px
+
+	&__form 
+		position: relative
+		z-index: 2
+		padding: 32px
+		+adap('width', 620, 480  , $widthTo: 1440, $save: true)
+
+		background: rgba(255, 255, 255, 0.2)
+		border: 1px solid rgba(255, 255, 255, 0.4)
+		border-radius: 16px
+
+		.input, .textarea
+			background: rgba(255, 255, 255, 0.2)
+			border: 1px solid rgba(255, 255, 255, 0.4)
+
+			color: #fff
+
+			&::placeholder
+				color: rgba(#fff, .8)
+
+		.checkbox 
+			&:not(:last-child)
+				margin-bottom: -4px
+
+		.textarea 
+			margin-bottom: 8px
+
+
+	@media (max-width: #{$firstBreakpoint + px})
+		&:after
+			width: calc(100% - 40px)
+
+		&__wrapper
+			gap: 44px
+
+		&__img 
+			+adap('width', minusPercent(30, 1041), minusPercent(80, 1041), $firstBreakpoint)
+			+adap('height', minusPercent(30, 478), minusPercent(80, 478), $firstBreakpoint)
+
+
+	@media (max-width: 991px)
+		padding-bottom: 0px
+
+		background: $lg
+		border-radius: 20px
+		margin-inline: 8px
+ 
+		&:after
+			display: none
+			 
+		&__wrapper
+			grid-template-columns: 100%
+			gap: 32px
+
+		&__form 
+			width: 100%
+
+		&__img 
+			position: static
+			width: 100%
+			height: auto
+
+	@media (max-width: 575px)
+		&__wrapper
+			padding: 60px 8px 0
+			gap: 32px
+
+		&__form 
+			padding: 20px 12px
+
+		&__title,
+		&__subtitle
+			text-align: center
+
+		&__title 
+			line-height: 1
+
+		&__img 
+			scale: 1.10  
+
+
+
+
+
+.cost  
+	@media (min-width: 768px)
+		padding-bottom: 80px
+
+	&__wrapper
+		position: relative
+		z-index: 1
+
+		display: grid
+		grid-template-columns: auto minmax(505px, percent(620, 1263))
+		+adap('gap', 90, 40)
+		align-items: start
+		margin-inline: auto
+
+		padding-block: 60px
+		+adap('padding-inline', 128, 40  , $widthTo: 1440, $save: true)
+
+		color: #fff
+		background: $lg 
+		border-radius: 20px
+		overflow: hidden
+
+	&__left 
+		display: grid
+		align-items: start
+		gap: 12px
+
+	&__title 
+		line-height: 1
+
+	&__form 
+		padding: 32px
+
+		background: rgba(255, 255, 255, 0.2)
+		border: 1px solid rgba(255, 255, 255, 0.4)
+		border-radius: 16px
+
+		.input, .textarea
+			background: rgba(255, 255, 255, 0.2)
+			border: 1px solid rgba(255, 255, 255, 0.4)
+
+			color: #fff
+
+			&::placeholder
+				color: rgba(#fff, .8)
+
+		.checkbox 
+			&:not(:last-child)
+				margin-bottom: -4px
+ 
+		.textarea 
+			margin-bottom: 8px
+
+	&__img 
+		position: absolute
+		left: -20px
+		bottom: -20px
+		z-index: -1
+
+		+adap('width', 834, 720  , $widthTo: 1440, $save: true)
+		+adap('height', 560, 504  , $widthTo: 1440, $save: true)
+		pointer-events: none
+		object-position: left bottom
+
+
+	@media (max-width: 1199px)
+		&__wrapper
+			grid-template-columns: 100%
+			gap: 0
+			+adap('padding-inline', 40, 8, 1199 )
+
+		&__subtitle
+			max-width: 560px
+
+		&__left 
+			margin-bottom: 60px
+
+		&__form 
+			+adap('padding-inline', 32, 12, 1199)
+
+		&__img 
+			position: static
+			width: 100%
+			margin-top: 10px
+			margin-bottom: -60px
+			height: auto
+ 
+			scale: 1.07
+
+	@media (max-width: 575px)
+		&__left 
+			margin-bottom: 20px
+
+			text-align: center
+
+		&__wrapper
+			margin-inline: -8px
+
+
+
+

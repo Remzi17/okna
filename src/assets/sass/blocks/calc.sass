@@ -1,0 +1,430 @@
+.calc
+	&__top 
+		display: grid
+		gap: 12px
+		margin-bottom: 60px
+
+	&__content 
+		display: grid
+		gap: 40px
+		padding: 60px
+		 
+		background: #fff
+		border: 1px solid rgba(0, 0, 0, 0.1)
+		border-radius: 20px
+
+	&__step 
+		display: none
+		opacity: 0
+		translate: 0 20px
+
+		&.is-active
+			display: block
+
+			animation: showStep .4s linear forwards
+
+		@keyframes showStep
+			0% 
+				opacity: 0
+				translate: 0 12px	
+
+			100% 
+				opacity: 1
+				translate: 0 0	
+
+		&.is-error
+			.calc__option-title 
+				color: #f03
+
+
+		&-title 
+			margin-bottom: 40px
+
+			font-size: 23px
+			font-weight: 700
+
+	&__progress
+		display: flex
+		align-items: center
+		justify-content: space-between
+
+		&-item
+			position: relative
+			display: flex
+			align-items: center
+			flex: 1
+
+			&:last-child
+				flex: 0
+
+				&__progress-line
+					display: none
+
+			&.is-active
+				.calc__progress-circle 
+					border: none
+					+gradientborder($lg, 2px)
+
+					&:after
+						background: $lg
+
+			&.is-completed
+				.calc__progress
+					&-circle 
+						border: none
+						background: $lg
+
+						&:after
+							background: url("data:image/svg+xml,%3Csvg width='14' height='11' viewBox='0 0 14 11' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 6L4.33333 9.33333L12.6667 1' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' /%3E%3C/svg%3E") center / contain no-repeat
+
+					&-line 
+						background: $lg
+
+		&-circle
+			position: relative
+			z-index: 2
+			
+			display: flex
+			align-items: center
+			justify-content: center
+			width: 32px
+
+			aspect-ratio: 1
+			background: #fff
+			border-radius: 50%
+			border: 2px solid #9fabb9
+
+			&:after
+				content: ''
+
+				position: absolute
+				left: 50%
+				top: 50%
+				translate: -50% -50%
+				width: 10px 
+				height: 10px
+
+				background: #d7dfe8
+				border-radius: 50%
+
+		&-line
+			position: absolute
+			top: 50%
+			left: 50%
+			z-index: 1
+			
+			width: 100%
+			height: 2px
+			translate: -50% 0
+
+			background-color: #d1d5db
+			transform: translateY(-50%)
+			+t
+
+
+	&__options 
+		display: grid
+		grid-template-columns: repeat(auto-fit,minmax(280px, 1fr))
+		gap: 20px
+
+	&__option
+		display: grid
+		gap: 16px
+
+		&-img
+			position: relative
+			display: flex
+
+			border: 1px solid rgba(0, 0, 0, 0.1)
+			border-radius: 12px
+			overflow: hidden
+
+			+gradientborder($lg, 4px)
+
+			&:before
+				opacity: 0
+
+			&:after
+				content: ''
+				+abs 
+				z-index: 0
+				background: rgba($text, .4)
+				+t
+
+			img 
+				aspect-ratio: 360/240
+				width: 100%
+				object-fit: cover
+
+		&-title 
+			font-size: 16px
+			font-weight: 700
+
+		&-input
+			position: absolute
+
+			&:checked+
+				.calc__option-img
+					&:after
+						opacity: 0
+
+					&:before
+						opacity: 1
+
+
+
+	&__nav 
+		display: flex
+		justify-content: space-between
+		gap: 20px
+
+		&-buttons
+			display: flex
+			align-items: center
+			gap: 8px
+
+	&__next 
+		min-width: 178px
+
+	&__prev 
+		+hov
+			&:after
+				translate: 0 0 !important
+
+	&__step-count
+		align-self: flex-end
+		color: #9fabb9
+
+
+
+	&__form 
+		.input, .textarea 
+			border: 1px solid #d7dfe8
+			color:#9fabb9
+
+			&::placeholder
+				opacity: .8
+
+		.checkbox 
+			&__input 
+				&:before
+					border-color: $text
+
+				&:after
+					background: $text
+
+
+	&__result 
+		display: grid
+		justify-items: center
+		grid-template-columns: 100%
+		align-content: center
+		min-height: min(632px, 50vh)
+
+		@media (max-width: 575px)
+			min-height: min(396px, 40vh)
+
+		&-title 
+			margin-bottom: 40px
+			font-weight: 700
+			font-size: 23px
+			line-height: 1.04348
+
+		&-price 
+			font-weight: 800
+			font-size: 40px
+			background: linear-gradient(90deg, #007bff 0%, #0cf 100%)
+			background-clip: text
+			-webkit-background-clip: text
+			-webkit-text-fill-color: transparent
+
+		&-text 
+			margin-bottom: 40px
+
+			font-size: 14px
+			opacity: 0.61
+
+		&-cost 
+			display: grid
+			gap: 20px
+
+			span 
+				display: flex
+				align-items: center
+				gap: 20px
+
+				font-weight: 700
+
+				&:after,
+				&:before
+					content: ''
+
+					width: 105px
+					height: 1px
+
+					background: rgba(43, 47, 51, 0.4)
+
+
+	&__social 
+		display: flex
+		align-items: center
+		gap: 12px
+
+		.social__item
+			width: 143px
+			height: 56px
+			display: flex
+			align-items: center
+			justify-content: center
+			padding: 12px 20px
+
+			border: 1px solid rgba(43, 47, 51, 0.4)
+			border-radius: 12px
+
+
+
+	@media (max-width: 767px)
+		&__top 
+			margin-bottom: 40px
+
+		&__content 
+			padding: 32px 40px
+			gap: 32px
+
+		&__options
+			grid-template-columns: repeat(auto-fit,minmax(240px, 1fr))
+
+		&__option 
+			gap: 8px
+
+
+		&__step 
+			&-title 
+				margin-bottom: 32px
+
+		&__form 
+			.textarea 
+				min-height: 310px
+
+	@media (max-width: 575px)
+		&__content 
+			padding: 20px 8px
+			gap: 20px
+
+		&__options
+			grid-template-columns: 100%
+			gap: 12px
+
+		&__option 
+			padding: 8px
+
+			border: 1px solid rgba(43, 47, 51, 0.1)
+			border-radius: 12px
+			
+			&-img 
+				max-height: 120px
+
+		&__step 
+			&-title 
+				margin-bottom: 16px
+
+			&[data-step="3"]
+				.calc
+					&__option 
+						display: grid
+						grid-template-columns: auto 1fr 
+						gap: 12px
+
+						&-img 
+							display: flex
+							align-items: center
+							justify-content: center
+							width: 100px
+							height: 100px
+
+							border: 1px solid rgba(43, 47, 51, 0.1)
+							border-radius: 4px
+
+							img 
+								max-width: 90%
+								max-height: 90%
+
+							&:after
+								display: none
+
+		&__next 
+			min-width: auto
+
+
+		&__result 
+			text-align: center
+			 
+			&-title, 
+			&-text 
+				margin-bottom: 32px
+				text-wrap: balance
+
+			&-price 
+				font-size: 26px
+
+			&-cost 
+				span 
+					&:after,
+					&:before
+						+adap('width', 105, 38, 575)
+			
+		
+		&__social 
+			.social__item 
+				width: auto
+				flex: 1
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			

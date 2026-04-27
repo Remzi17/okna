@@ -1,0 +1,100 @@
+.services
+	&__wrapper
+		display: grid
+		grid-template-columns: repeat(auto-fill, minmax(max(30%, 260px), 1fr))
+		gap: 20px  
+		align-items: start
+
+	&__item 
+		position: relative
+
+		display: grid
+		align-content: end
+		min-height: 370px
+		+adap('min-height', 370, 263, $widthTo: 1440)
+
+		border-radius: 16px
+		overflow: hidden
+
+		+hov
+			.services__item-img 
+				scale: 1.02
+				
+		&-img 
+			position: absolute
+			left: 0
+			top: 0
+			width: 100%
+			height: 100%
+
+			object-fit: cover
+			+t
+
+		&-content 
+			backdrop-filter: blur(10px)
+			background: rgba(43, 47, 51, 0.4)
+
+		&-title 
+			padding: 16px
+
+			font-weight: 700
+			+adap('font-size', 23, 16  , $widthTo: 1440)
+			color: #fff
+
+	&__navigation 
+		@media (min-width: 576px)
+			display: none
+
+	@media (max-width: #{$firstBreakpoint + px})
+		&__item 
+			+adap('min-height', 263, 220, $firstBreakpoint, 991 , $min: true)
+
+	@media (max-width: 991px)
+		&__wrapper
+			grid-template-columns: repeat(2, 1fr)
+
+		&__item 
+			+adap('min-height', 263, 220, 991, 575 , $min: true)
+		
+	@media (max-width: 575px)
+		.container 
+			width: auto
+			padding: 0
+			+adap('padding-left', 20, 8, 575)
+
+		&__top
+			+adap('padding-right', 20, 8, 575)
+			
+		&__wrapper
+			display: flex
+			gap: 12px
+			+scrollbar-x(100%, $scrollBarHeight: 4, $padding: 5) 
+			scroll-snap-type: x mandatory
+			scroll-behavior: smooth
+
+		&__item 
+			flex: 0 0 auto
+			min-width: 264px
+			min-height: 200px
+
+			scroll-snap-align: start
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

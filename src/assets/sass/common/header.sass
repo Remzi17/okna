@@ -1,0 +1,373 @@
+.header 
+	position: sticky
+	left: 0
+	top: 0
+	z-index: 10
+ 
+	width: 100%
+	padding-block: 12px
+	will-change: transform
+	box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.25)
+	background: #fff
+
+	&__top
+		display: flex
+		align-items: center
+		justify-content: space-between
+		gap: 12px
+
+		&-wrapper
+			display: flex
+			align-items: center
+
+	&__left 
+		display: flex
+		align-items: center
+		gap: 40px
+
+	&__address 
+		display: flex
+		align-items: center
+		gap: 12px
+
+		svg 
+			width: 20px
+			height: 20px
+
+			fill: #FF4433
+			
+
+	&__menu 
+		display: flex
+		align-items: center
+		gap: 40px
+
+		&>li>a
+			+hover-underline
+
+
+	&__contacts 
+		display: flex
+		align-items: center
+		gap: 12px
+
+		&>*
+			&:not(:last-child):not(.header__button)
+				position: relative
+
+				@media (min-width: 992px)
+					padding-right: 12px
+
+				&:after
+					content: ''
+
+					position: absolute
+					left: 100%
+					top: 50%
+					translate: 0 -50%
+
+					width: 1px
+					height: 16px
+
+					background: #AAACAD
+
+	&__tel 
+		font-weight: 700
+		+hover-underline 
+
+	&__social 
+		display: flex 
+		align-items: center
+		gap: 6px
+
+		svg 
+			max-width: 20px
+			max-height: 20px
+
+
+	&__button 
+		min-height: 32px
+		padding: 4px 20px
+
+
+
+
+	@media (max-width: #{$firstBreakpoint + px})
+		&__left, 
+		&__menu 
+			+adap('gap', 40, 20, $firstBreakpoint, 992 , $min: true)
+			+adap('font-size', 16, 14, $firstBreakpoint, 992 , $min: true)
+
+		.container
+			+adap('padding-inline', 40, 32, $firstBreakpoint, 992 , $min: true)
+		
+		&__contacts
+			+adap('gap', 12, 8, $firstBreakpoint, 992 , $min: true)
+
+			&>*:not(:last-child):not(.header__button)
+				+adap('padding-right', 12, 8, $firstBreakpoint, 992 , $min: true)
+
+	@media (max-width: #{$burgerMedia+px})
+		$padding-top: 40
+		$padding-bottom: 40
+		$padding-x: 20
+		$mobile-bg: #fff
+ 
+		&__mobile
+			position: fixed
+			right: -100vw
+			top: var(--headerFixedHeight)
+			z-index: 5
+
+			display: grid
+			grid-template-columns: 100%
+			justify-items: start
+			align-content: start
+			gap: 20px
+			width: min(500px, 101vw)
+			// height: calc(100dvh - #{var(--headerFixedHeight)})
+			padding: #{$padding-top+px} #{$padding-x+px} #{$padding-bottom+px}
+
+			background: $mobile-bg
+			border-radius: 0 0 0 20px
+
+			opacity: 0
+			transition: right .3s, opacity .3s
+			+scrollbar(100vh, $scrollBarWidth: 4, $padding: 0)
+			pointer-events: none
+
+			&.active
+				right: 0px 
+				opacity: 1
+				pointer-events: auto
+
+		&__nav
+			width: 100%
+
+		&__menu
+			display: grid
+			grid-template-columns: 100%
+			gap: 20px
+			width: 100%
+
+		&__contacts
+			+adap('gap', 12, 8, $firstBreakpoint, 992 , $min: true)
+
+			&>*:not(:last-child):not(.header__button)
+				&:after
+					display: none
+	
+	@media (max-width: 767px)
+		&__tel 
+			font-size: 14px
+
+		.container 
+			padding-inline: 20px
+
+	@media (max-width: 575px)
+		padding-block: 8px
+		
+		.container 
+			padding-inline: 8px
+ 
+		&__logo 
+			img 
+				flex: 0 0 32px
+				height: 32px
+
+		&__button 
+			min-height: 32px
+
+.header-main 
+	position: relative
+	z-index: 1
+
+	padding-block: 120px 
+	min-height: 900px
+	max-width: 2400px
+	margin-inline: auto
+
+	border-radius: 20px
+	overflow: hidden
+
+	color: #fff
+
+	&__bg 
+		position: absolute
+		left: 0
+		top: 0
+		width: 100%
+		height: 100%
+		z-index: -1
+
+		object-fit: cover
+		pointer-events: none
+
+	&__title 
+		margin-bottom: 4px
+
+		font-weight: 800
+		font-size: 70px
+		line-height: 1.05714
+
+		span
+			background: linear-gradient(90deg, #007bff 0%, #0cf 100%)
+			background-clip: text
+			-webkit-background-clip: text
+			-webkit-text-fill-color: transparent
+
+	&__subtitle 
+		margin-bottom: 40px
+		font-weight: 800
+		font-size: 40px
+
+	&__text 
+		margin-bottom: 16px
+
+		font-weight: 700
+		color: rgba(#fff, .7)
+
+	&__list 
+		display: grid
+		gap: 8px
+		margin-bottom: 40px
+
+		li 
+			display: flex
+			align-items: center
+			gap: 12px
+
+			font-weight: 700
+
+			svg, img
+				width: 20px
+				height: 20px
+
+	&__button 
+		min-width: 274px
+
+	&__features
+		li
+			position: absolute
+			padding: 16px
+			width: max-content
+			max-width: 300px
+
+			border-radius: 12px
+			box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.1)
+			background: rgba(255, 255, 255, 0.2)
+
+			font-weight: 700
+
+			&:before
+				content: ''
+
+				position: absolute
+				left: 0
+				top: 0
+				translate: -50% -50%
+				
+				width: 12px
+				height: 12px
+				border-radius: 50%
+
+				border: 8px solid #2b2f33
+				background: #fff
+				box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.26)
+
+				box-sizing: content-box
+
+			&:nth-child(1)
+				top: 8%
+				right: 11%
+
+			&:nth-child(2)
+				top: 40%
+				right: 22%
+
+			&:nth-child(3)
+				top: 51%
+				left: 42%
+
+			&:nth-child(4)
+				right: 8.5%
+				bottom: 28.5%
+
+			&:nth-child(5)
+				right: 28.5% 
+				bottom: 12%
+
+	@media (max-width: #{$firstBreakpoint + px})
+		min-height: 844px
+
+	@media (max-width: 991px)
+		padding-block: 114px
+
+		&__features
+			li
+				padding: 8px 12px
+
+				font-size: 14px
+
+				&:nth-child(1)
+					top: auto
+					bottom: 22%
+					right: 14%
+
+				&:nth-child(2)
+					top: 51.5%
+					right: 3%
+
+				&:nth-child(3)
+					top: auto
+					bottom: 4%
+					left: 16%
+
+				&:nth-child(4)
+					top: 5.5%
+					bottom: auto
+					right: 9.5%
+
+				&:nth-child(5)
+					right: 6.5%
+					bottom: 6%
+
+
+	@media (max-width: 767px)
+		padding-block: 120px
+		+adap('min-height', 960, 600, 767)
+
+		&__title 
+			+adap('font-size', 70, 40, 767) 
+
+		&__subtitle 
+			+adap('font-size', 40, 23, 767)
+
+	@media (max-width: 575px)
+		&__content
+			padding-inline: 8px 
+
+		&__features
+			display: none
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,99 @@
+$checkbox-width: 24px
+$checkbox-height: 24px
+$checkbox-gap: 8px
+
+$checkbox-active-color: #fff
+$checkbox-bg: #fff 
+$checkbox-background-size: 55%
+
+$checkbox-border-color: #fff
+$checkbox-border-radius: 6px 
+
+.checkbox 
+	position: relative
+	display: flex
+	align-items: center
+	gap: 12px
+	justify-self: start
+
+	user-select: none
+	cursor: pointer
+
+	&__input
+		position: relative
+		
+		display: flex
+		flex: 0 0 $checkbox-width
+		width: $checkbox-width
+		height: $checkbox-height
+		margin: 0
+
+		cursor: pointer
+
+		&:before
+			content: '' 
+
+			aspect-ratio: 1
+
+			border: 1px solid $checkbox-border-color
+			border-radius: $checkbox-border-radius 
+
+			transition: background-color .3s, border-color .3s
+			box-sizing: border-box
+
+		&:after
+			content: ''
+			position: absolute
+			left: 50%
+			top: 50%
+			translate: -50% -50%
+
+			width: 50%
+			height: 50% 
+
+			+mask(url("data:image/svg+xml,%3Csvg width='17' height='13' viewBox='0 0 17 13' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0.742126 5.36594L5.92586 11.1051L15.3508 0.670288' stroke='white' stroke-width='2' /%3E%3C/svg%3E") center / contain no-repeat, #fff) 
+
+			opacity: 0
+			+t(.2)
+
+		&:checked
+			&:after
+				opacity: 1
+
+		&:disabled~span
+			opacity: .4 
+			cursor: not-allowed 
+
+		&:focus-visible
+			outline: none 
+			
+			&:before 
+				background: light($active, 85%)
+				border-color: $active
+						
+	&-text 
+		position: relative
+
+		.checkbox
+			&__text 
+				+t 
+
+			&__input 
+				+hidden 
+				
+				&:focus-visible+.checkbox__text
+					&:after
+						content: ''
+
+						position: absolute
+						inset: 0
+						z-index: -1
+						+box-shadow-border($active)
+						border-radius: $checkbox-border-radius 
+
+				&:before
+					display: none
+
+				&:checked~.checkbox__text
+					color: $active
+

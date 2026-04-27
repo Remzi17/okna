@@ -1,0 +1,229 @@
+.footer 
+	padding-top: 100px
+	padding-bottom: 12px
+
+	background: #2b2f33
+	color: #fff
+
+	&__top
+		display: flex
+		align-items: flex-start
+		justify-content: space-between
+		gap: 20px
+
+		margin-bottom: 32px
+		padding-bottom: 32px
+
+		border-bottom: 1px solid #9FABB9
+
+	&__left 
+		display: grid
+		gap: 32px
+
+	&__text 
+		max-width: 370px
+
+	&__social 
+		display: flex
+		gap: 24px
+
+	&__right 
+		display: flex
+		gap: 20px
+
+	&__item 
+		display: grid
+		grid-template-rows: 1fr auto
+		min-width: 235px
+		gap: 12px
+
+		&-title 
+			margin-bottom: 44px
+
+			font-weight: 700
+			font-size: 23px
+			line-height: 1.04348
+
+		ul
+			display: grid
+			gap: 12px
+
+		a
+			+hover-underline
+
+	&__bottom
+		display: flex
+		align-items: center
+		justify-content: space-between
+		gap: 12px
+
+		font-size: 14px
+
+	@media (max-width: #{$firstBreakpoint + px})
+		padding-block: 80px 64px
+
+	@media (max-width: 1199px)
+		padding-block: 40px
+
+		&__top 
+			flex-direction: column-reverse
+			gap: 44px
+			margin-bottom: 12px
+			padding-bottom: 12px
+
+		&__left
+			display: flex
+			justify-content: space-between
+			align-items: center
+			width: 100%
+
+		&__logo 
+			img 
+				+adap('width', 218, 164, 1199)
+				+adap('height', 42, 32, 1199)
+
+		&__text 
+			display: none
+
+		&__right 
+			flex-direction: row-reverse
+			justify-content: space-between
+			width: 100%
+
+		&__item 
+			min-width: auto
+
+			&:first-child
+				text-align: right
+
+			&-title 
+				margin-bottom: 12px
+
+		&__social 
+			+adap('gap', 12, 4, 1199)
+
+	@media (max-width: 575px)
+		&__item 
+			&-title
+				font-size: 16px
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

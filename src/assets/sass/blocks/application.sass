@@ -1,0 +1,375 @@
+.application
+	background: linear-gradient(180deg, #F5F5F5 0%, #FFFFFF 100%)
+	border: 1px solid rgba(43, 47, 51, 0.1)
+	border-radius: 20px
+
+	&:has(.application-tooltip__item-circle:hover) [data-splitview-arrow]
+		z-index: 2
+		
+	&:after
+		content: ''
+		+abs 
+		border: 1px solid rgba(43, 47, 51, 0.1)
+		border-radius: 20px
+
+	&__images
+		border-radius: $border-radius
+		overflow: hidden
+
+	&__img 
+		height: min(90vh, 900px)
+		object-fit: cover
+
+	&__button 
+		width: 100%
+		margin-top: 40px
+
+
+	&-tooltip 
+		position: absolute
+		left: 20px
+		top: 50px
+		z-index: 3
+		width: calc(100% - 40px)
+		height: calc(100% - 100px)
+
+		display: grid
+		align-items: start
+		align-content: start
+		justify-items: start
+		gap: 12px 
+
+		&:has(.application-tooltip__item:hover)
+			.application-tooltip__item:not(:hover)
+				z-index: 2
+
+		&__item 
+			display: flex
+			align-items: center
+			gap: 8px
+
+			pointer-events: none
+
+			&:nth-child(-n + 5)
+				position: absolute
+				z-index: 3
+
+			&_reverse 
+				flex-direction: row-reverse
+
+				.application-tooltip__item-text 
+					&:after
+						left: auto 
+						right: 0
+						translate: 100% -50%
+
+						+triangle(right, 5px, 12px, #fff)
+
+			&-circle
+				position: relative
+				z-index: 6
+				flex: 0 0 24px
+				height: 24px
+
+				+gradientborder($lg, 2px)
+				background: #fff
+				border-radius: 50%
+
+				cursor: pointer
+				pointer-events: auto
+
+				&:after
+					content: ""
+					position: absolute
+					inset: 0
+					border-radius: 50%
+					z-index: 1
+
+					box-shadow: 0 0 0 0 rgba(0,123,255, 0.15), 0 0 0 0 rgba(0,204,255, 0.15), 0 0 0 0 rgba(0,123,255, 0.05)
+
+					animation: pulse-waves 1.8s infinite linear
+
+				@keyframes pulse-waves 
+					0% 
+						box-shadow: 0 0 0 0 rgba(0,123,255, 0.15), 0 0 0 0 rgba(0,204,255, 0.15), 0 0 0 0 rgba(0,123,255, 0.05)
+				
+					25% 
+						box-shadow: 0 0 0 4px rgba(0,123,255, 0.15), 0 0 0 0 rgba(0,204,255, 0.15), 0 0 0 0 rgba(0,123,255, 0.05)
+				
+					50% 
+						box-shadow: 0 0 0 8px rgba(0,123,255, 0.1),  0 0 0 4px rgba(0,204,255, 0.15), 0 0 0 0 rgba(0,123,255, 0.05)
+				
+				
+					75% 
+						box-shadow: 0 0 0 10px rgba(0,123,255, 0.05), 0 0 0 8px rgba(0,204,255, 0.1), 0 0 0 4px rgba(0,123,255, 0.05)
+				
+				
+					100% 
+						box-shadow: 0 0 0 10px rgba(0,123,255, 0), 0 0 0 8px rgba(0,204,255, 0), 0 0 0 4px rgba(0,123,255, 0)
+					
+				&:hover
+					&+.application-tooltip__item-text 
+						opacity: 1
+						pointer-events: auto
+						translate: 0 0
+						z-index: 7
+
+			&.active
+				.application-tooltip__item-text 
+					opacity: 1
+					pointer-events: auto
+					translate: 0 0
+					z-index: 7
+
+				
+
+			&-text
+				position: relative
+				max-width: 260px
+				padding: 8px 12px
+
+				box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.25)
+				background: rgba(255, 255, 255, 0.8)
+				border-radius: 8px
+
+				font-size: 13px
+				line-height: 1.38462
+				
+				translate: 4px 0
+				opacity: 0
+				pointer-events: none
+				+t(.3)
+
+				&:after
+					content: ''
+
+					position: absolute
+					left: 0
+					top: 50%
+					translate: -100% -50%
+
+					+triangle(left, 5px, 12px, #fff)
+
+			&:nth-child(1)
+				top: -1%
+				right: 8.5% 
+
+			&:nth-child(2)
+				top: 13%
+				right: 25%
+
+			&:nth-child(3)
+				top: 24%
+				right: 4%
+
+			&:nth-child(4)
+				top: 37%
+				right: 15.5%
+
+			&:nth-child(5)
+				top: 45.5%
+				right: 40%
+
+	@media (max-width: #{$firstBreakpoint + px})
+		&__img 
+			height: min(90vh, 700px)
+
+	@media (max-width: 991px)
+		&__images 
+			&:before,
+			&:after
+				padding: 4px 8px
+				top: 12px
+
+				border-radius: 4px
+				font-size: 14px
+
+			&:before
+				left: 12px
+
+			&:after
+				right: 12px
+
+		&__img
+			height: min(90vh, 400px)
+
+		&-tooltip
+			&__item 
+				&:nth-child(-n + 5)
+					flex-direction: row-reverse
+				
+				&:nth-child(1)
+					top: 3.5%
+					right: 6.5%
+
+				&:nth-child(2)
+					top: -6.5%
+					right: 41%
+
+				&:nth-child(3)
+					top: 7%
+					right: 33%
+
+				&:nth-child(4)
+					top: 22.5%
+					right: 17%
+
+				&:nth-child(5)
+					top: 43%
+					right: 39%
+
+				&-text 
+					&:after 
+						left: auto 
+						right: 0
+						translate: 100% -50%
+				
+						+triangle(right, 5px, 12px, #fff)
+
+	@media (max-width: 575px)
+		&__img
+			height: min(90vh, 260px)
+
+		&-tooltip
+			display: none
+
+.application-big
+	&__wrapper
+		display: grid
+		grid-template-columns: repeat(2, 1fr)
+		gap: 20px
+		align-items: start
+
+	&__items 
+		display: grid
+		grid-template-columns: repeat(2, 1fr)
+		gap: 20px
+
+	&__item 
+		position: relative
+		z-index: 1
+		min-height: 120px
+		display: grid
+		align-items: end
+		
+		border-radius: 16px
+		border: 1px solid rgba(43, 47, 51, 0.1)
+		overflow: hidden
+
+		&:after
+			content: ''
+
+			+abs 
+			background: rgba(#fff, .7)
+			pointer-events: none
+
+		@media (min-width: #{$firstBreakpoint + 1 + px})
+			&:nth-child(2)
+				grid-row: span 2
+				min-height: 420px
+
+			&:nth-child(4)
+				grid-column: 1/-1
+
+		&-img 
+			position: absolute
+			left: 0
+			top: 0
+			z-index: -1
+
+			width: 100%
+			height: 100%
+
+			object-fit: cover
+
+		&-text 
+			display: flex
+			align-items: center
+			gap: 18px
+			padding: 12px 24px
+
+			backdrop-filter: blur(10px)
+			background: #fff
+			border-radius: 16px
+
+			font-weight: 700
+
+			&:before
+				content: ''
+
+				flex: 0 0 30px
+				height: 30px
+
+				background: url("data:image/svg+xml,%3Csvg width='30' height='30' viewBox='0 0 30 30' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M29.375 14.6875C29.375 14.9361 29.2762 15.1746 29.1004 15.3504C28.9246 15.5262 28.6861 15.625 28.4375 15.625H15.625V28.4375C15.625 28.6861 15.5262 28.9246 15.3504 29.1004C15.1746 29.2762 14.9361 29.375 14.6875 29.375C14.4389 29.375 14.2004 29.2762 14.0246 29.1004C13.8488 28.9246 13.75 28.6861 13.75 28.4375V15.625H0.9375C0.68886 15.625 0.450403 15.5262 0.274587 15.3504C0.0987719 15.1746 0 14.9361 0 14.6875C0 14.4389 0.0987719 14.2004 0.274587 14.0246C0.450403 13.8488 0.68886 13.75 0.9375 13.75H13.75V0.9375C13.75 0.68886 13.8488 0.450403 14.0246 0.274587C14.2004 0.0987719 14.4389 0 14.6875 0C14.9361 0 15.1746 0.0987719 15.3504 0.274587C15.5262 0.450403 15.625 0.68886 15.625 0.9375V13.75H28.4375C28.6861 13.75 28.9246 13.8488 29.1004 14.0246C29.2762 14.2004 29.375 14.4389 29.375 14.6875Z' fill='url(%23paint0_linear_1_3220)' /%3E%3Cdefs%3E%3ClinearGradient id='paint0_linear_1_3220' x1='0' y1='14.6875' x2='29.375' y2='14.6875' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23007BFF' /%3E%3Cstop offset='1' stop-color='%2300CCFF' /%3E%3C/linearGradient%3E%3C/defs%3E%3C/svg%3E") center / contain no-repeat
+
+	&__images
+		display: flex
+
+		border-radius: 16px
+		overflow: hidden
+
+		&:after,
+		&:before
+			top: 16px
+			padding-inline: 12px
+
+			font-size: 14px
+
+		&:before
+			left: 16px
+
+		&:after
+			right: 16px
+
+	&__image 
+		aspect-ratio: 750/560
+
+		img 
+			object-fit: cover
+
+
+
+	&__button 
+		width: 100%
+		margin-top: 40px
+
+
+	@media (max-width: #{$firstBreakpoint + px})
+		&__items 
+			grid-template-columns: 100%
+
+		&__item 
+			min-height: 88px
+
+			&:after
+				display: none
+
+			&-img
+				filter: opacity(.29)
+
+			&-text 
+				height: 100%
+				padding: 20px
+				background: rgba(#fff, .8)
+
+	@media (max-width: 991px)
+		&__wrapper
+			grid-template-columns: 100%
+
+		&__images
+			order: -1
+			+adap('max-height', 394, 220, 991)
+
+			picture 
+				width: 100%
+			
+		&__button
+			margin-top: 20px
+
+	@media (max-width: 575px)
+		&__items 
+			gap: 12px
+
+
+
+

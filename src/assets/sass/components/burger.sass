@@ -1,0 +1,59 @@
+$burgerWidth: 32px
+$burgerHeight: 32px
+$burgerLineOffset: 5
+$burgerLineHeight: 1px
+$burgerColor: $lg
+	
+.menu
+	&-link
+		position: relative
+		order: 10
+
+		flex-shrink: 0
+		width: $burgerWidth
+		height: $burgerHeight
+
+		+gradientborder($lg)
+		border-radius: 8px
+
+		@media (min-width: #{$burgerMedia+1+px})
+			display: none
+
+		&.active
+			.menu-lines
+				background: transparent
+
+				&:after
+					top: 0
+					rotate: -135deg
+
+				&:before
+					top: 0
+					rotate: 135deg
+
+	&-lines,
+	&-lines:before,
+	&-lines:after
+		position: absolute
+		left: 50%
+		width: 13px
+		height: $burgerLineHeight
+		translate: -50% -50%
+
+		background: $burgerColor
+		transition: 0.4s
+		pointer-events: none
+		border-radius: 1px
+
+	&-lines
+		top: 50%
+
+		&:before
+			content: ''
+			top: #{$burgerLineOffset*-1+1px}
+
+		&:after
+			content: ''
+			top: #{$burgerLineOffset+px}
+
+	
